@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Druckfarm Hub – Einrichtung</title>
+<meta name="description" content="Einrichtungspaket für den Druckfarm Hub: Druckfarmen verbinden, Aufträge teilen, fair abrechnen.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#f6f1ea;--karte:#fff;--tx:#1B2B44;--leise:#6b6459;--ac:#F05A1A;--gruen:#2BB3A0;--rand:#0000001a}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--karte:#1f242c;--tx:#eef1f5;--leise:#a7b0bc;--rand:#ffffff1f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 60px}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}header img{width:72px;height:72px;border-radius:18px}
+h1{font-size:34px;line-height:1.15;margin:0}h2{font-size:22px;margin:0 0 8px}.leise{color:var(--leise)}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:20px;padding:22px 24px;margin:16px 0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.knopf{display:inline-flex;gap:8px;align-items:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
+.knopf.zwei{background:var(--gruen)}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.raster div{background:var(--karte);border:1px solid var(--rand);border-radius:16px;padding:16px}
+ol{padding-left:22px}ol li{margin:8px 0}code{background:#8882;padding:1px 6px;border-radius:6px;font-size:15px}
+footer{margin-top:30px;font-size:14px;color:var(--leise);text-align:center}
+</style></head><body><main>
+<header><img src="icon.png" alt=""><div><h1>Druckfarm Hub</h1><div class="leise">Druckfarmen verbinden · Aufträge teilen · fair abrechnen</div></div></header>
+
+<div class="karte"><h2>Du wurdest eingeladen?</h2>
+<p>Super! Lade hier das Einrichtungspaket herunter. Es enthält <b>keine</b> Zugangsdaten. Deinen persönlichen Zugang holt sich das Paket über den Einladungslink, den du privat bekommen hast.</p>
+<div class="knoepfe"><a class="knopf" href="downloads/Druckfarm-Hub_Einrichtung.zip" download>⬇ Einrichtungspaket (Windows, Linux, Pi, Mac)</a>
+<a class="knopf zwei" href="downloads/Druckfarm-Hub.apk" download>📱 App für Android</a></div></div>
+
+<div class="karte"><h2>So geht's (ca. 15 Minuten)</h2><ol>
+<li><b>Tailscale</b> installieren (<a href="https://tailscale.com/download">tailscale.com/download</a>) und anmelden. Schick die E-Mail deines Tailscale-Kontos an die Person, die dich eingeladen hat. Sie gibt den Hub für dich frei.</li>
+<li><b>Python 3</b> installieren, falls noch nicht da (<a href="https://www.python.org/downloads/">python.org</a>, unter Windows „Add to PATH“ anhaken).</li>
+<li>Paket entpacken und auf dem Rechner neben deinen Druckern starten:<br>
+Windows: <code>powershell -ExecutionPolicy Bypass -File .\einrichten.ps1</code><br>Linux / Pi / Mac: <code>bash einrichten.sh</code></li>
+<li>Den <b>Einladungslink</b> einfügen, wenn das Skript danach fragt. Der Rest geht automatisch: Es sucht deine Drucker (Klipper/Moonraker, OctoPrint, PrusaLink) und meldet sie an den Hub. Danach läuft es im Hintergrund weiter.</li>
+<li>App aufs Handy und loslegen.</li></ol></div>
+
+<div class="raster">
+<div><b>🖨 Aufträge teilen</b><br><span class="leise">Druckanfragen an andere Farmen schicken oder für andere drucken.</span></div>
+<div><b>💶 Fair abrechnen</b><br><span class="leise">Material, Strom, Verschleiß und ein kleiner Aufwand. Kein Aufschlag, Guthaben statt Rechnung.</span></div>
+<div><b>💬 Board</b><br><span class="leise">Gruppenchat mit Unter-Boards, Bildern und Dateien.</span></div>
+<div><b>🤖 Mit oder ohne KI</b><br><span class="leise">Farmen mit eigener Claude-KI binden sie mit ein, alles geht aber auch ohne.</span></div>
+</div>
+
+<div class="karte leise"><b>Datenschutz:</b> Der Hub-Agent meldet nur Druckerzustand, Fortschritt, Restzeit und Temperaturen, keine Adressen, Bilder oder Zugangsdaten. Fremde Drucker steuert niemand. Der Hub ist nicht öffentlich erreichbar, sondern nur für eingeladene Farmen über Tailscale.</div>
+<footer>Druckfarm Hub · ein Projekt von Frod♡labz</footer>
+</main></body></html>
